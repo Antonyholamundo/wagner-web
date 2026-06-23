@@ -1,11 +1,9 @@
-"use client";
-
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const links = [
     { name: "Servicios", href: "#services" },
-    { name: "Portafolio", href: "#portfolio" },
+    { name: "Planes", href: "#planes" },
     { name: "Nosotros", href: "#why-us" },
     { name: "Contacto", href: "#contact" },
   ];

@@ -1,7 +1,7 @@
 "use client";
 
 export default function HeroSection() {
-  const whatsappUrl = "https://wa.me/593900000000?text=Hola%20Wagner%20Web,%20me%20gustaría%20conversar%20sobre%20un%20proyecto%20tecnológico%20para%20mi%20empresa!";
+  const whatsappUrl = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=Hola%20Wagner%20Web,%20me%20gustaría%20conversar%20sobre%20un%20proyecto%20tecnológico%20para%20mi%20empresa!`;
 
   return (
     <section className="relative min-h-screen pt-32 pb-20 flex items-center bg-white">
@@ -18,7 +18,7 @@ export default function HeroSection() {
               Tecnología Confiable para tu Empresa
             </span>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-zinc-900 mb-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-zinc-900 mb-6 font-display">
               Desarrollamos la <span className="text-brand-primary">tecnología que asegura</span> el crecimiento de tu negocio
             </h1>
 
@@ -39,122 +39,110 @@ export default function HeroSection() {
                 Escríbenos por WhatsApp
               </a>
               <a
-                href="#portfolio"
+                href="#planes"
                 className="inline-flex items-center justify-center px-8 py-4 rounded-xl border border-zinc-300 text-zinc-700 hover:text-brand-primary hover:border-brand-primary transition-all duration-300 font-bold text-center"
               >
                 Ver Casos de Éxito
               </a>
             </div>
 
-            {/* Quick trust metrics */}
+            {/* Trust metrics — específicas, no genéricas */}
             <div className="grid grid-cols-3 gap-6 sm:gap-12 mt-12 pt-8 border-t border-zinc-200 w-full">
               <div>
-                <p className="text-2xl sm:text-3xl font-extrabold text-brand-primary">100%</p>
-                <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mt-1">Operatividad</p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-brand-primary font-display">SRI</p>
+                <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mt-1">Integración Directa</p>
               </div>
               <div>
-                <p className="text-2xl sm:text-3xl font-extrabold text-zinc-800">SOPORTE</p>
-                <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mt-1">Local Continuo</p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-zinc-800 font-display">8+</p>
+                <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mt-1">Años de Experiencia</p>
               </div>
               <div>
-                <p className="text-2xl sm:text-3xl font-extrabold text-zinc-800">PRO</p>
-                <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mt-1">Sistemas Estables</p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-zinc-800 font-display">Local</p>
+                <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mt-1">Soporte en Ecuador</p>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Clean SaaS Mockup */}
+          {/* Right Column: Panel auténtico en vez de mockup genérico */}
           <div className="lg:col-span-5 relative flex justify-center items-center">
 
-            {/* Main Mockup Container */}
-            <div className="relative w-full max-w-lg bg-white rounded-2xl border border-zinc-200 shadow-xl overflow-hidden font-sans text-xs text-zinc-600 select-none">
+            <div className="relative w-full max-w-lg animate-[float_6s_ease-in-out_infinite]">
+              <div className="bg-zinc-900 rounded-3xl p-8 text-white overflow-hidden shadow-2xl">
 
-              {/* Window Header */}
-              <div className="flex items-center justify-between px-4 py-3 bg-zinc-50 border-b border-zinc-200">
-                <div className="flex gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-zinc-300"></div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-zinc-300"></div>
-                  <div className="w-2.5 h-2.5 rounded-full bg-zinc-300"></div>
-                </div>
-                <span className="text-[10px] text-zinc-500 font-bold tracking-wide">panel.wagnerweb.com</span>
-                <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-              </div>
-
-              {/* Dashboard Content */}
-              <div className="p-6 space-y-6">
-
-                {/* Upper metrics row */}
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-zinc-50 border border-zinc-200 p-4 rounded-xl">
-                    <span className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">Ventas Digitales</span>
-                    <p className="text-xl font-bold text-zinc-800 mt-1">$14,892.40</p>
-                    <span className="text-[10px] text-emerald-600 font-semibold block mt-1">↑ 18.2% esta semana</span>
+                {/* Top accent */}
+                <div className="flex items-center justify-between mb-8">
+                  <div className="flex items-center gap-3">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">En Operación</span>
                   </div>
-                  <div className="bg-zinc-50 border border-zinc-200 p-4 rounded-xl">
-                    <span className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider">Disponibilidad Web</span>
-                    <p className="text-xl font-bold text-zinc-800 mt-1">99.98%</p>
-                    <span className="text-[10px] text-emerald-600 font-semibold block mt-1">Conexión SRI Activa</span>
-                  </div>
+                  <span className="text-[11px] font-mono text-zinc-500">Wagner Engine v3</span>
                 </div>
 
-                {/* Progress bar */}
-                <div className="bg-zinc-50 border border-zinc-200 p-4 rounded-xl space-y-3">
-                  <div className="flex justify-between items-center text-[10px] uppercase font-bold tracking-wider">
-                    <span className="text-zinc-400">Procesamiento de Comprobantes SRI</span>
-                    <span className="text-brand-primary font-bold">100% Éxito</span>
-                  </div>
-                  <div className="w-full bg-zinc-200 h-2 rounded-full overflow-hidden">
-                    <div className="bg-brand-primary h-full w-full rounded-full"></div>
-                  </div>
-                  <div className="flex justify-between text-[9px] text-zinc-400">
-                    <span>1,842 Facturas procesadas</span>
-                    <span>0 Errores detectados</span>
-                  </div>
-                </div>
+                <h3 className="text-xl font-bold font-display mb-2 text-white">
+                  Stack Tecnológico
+                </h3>
+                <p className="text-sm text-zinc-400 mb-8 leading-relaxed">
+                  Construimos sobre tecnología moderna y probada para garantizar rendimiento, seguridad y escalabilidad.
+                </p>
 
-                {/* Transaction history */}
-                <div className="space-y-2">
-                  <span className="text-[10px] text-zinc-400 uppercase font-bold tracking-wider block">Últimas Acciones</span>
-
-                  <div className="flex items-center justify-between p-2.5 rounded-lg bg-zinc-50 border border-zinc-200 text-[11px]">
-                    <div className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                      <span className="text-zinc-700 font-medium">Factura Autorizada SRI #401</span>
+                {/* Tech stack items */}
+                <div className="space-y-3 mb-8">
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-xs">
+                      SRI
                     </div>
-                    <span className="text-zinc-400">Hace 4s</span>
-                  </div>
-
-                  <div className="flex items-center justify-between p-2.5 rounded-lg bg-zinc-50 border border-zinc-200 text-[11px]">
-                    <div className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                      <span className="text-zinc-700 font-medium">Pedido Sincronizado - Móvil</span>
+                    <div>
+                      <p className="text-sm font-semibold text-white">Facturación Electrónica</p>
+                      <p className="text-xs text-zinc-400">Conexión directa con SRI Ecuador</p>
                     </div>
-                    <span className="text-zinc-400">Hace 1m</span>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 font-bold text-xs">
+                      WEB
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">Plataformas Web</p>
+                      <p className="text-xs text-zinc-400">Next.js, React, Node.js, bases de datos SQL</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-400 font-bold text-xs">
+                      APP
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">Apps Móviles</p>
+                      <p className="text-xs text-zinc-400">iOS y Android con Flutter y React Native</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+                    <div className="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400 font-bold text-xs">
+                      POS
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">Puntos de Venta</p>
+                      <p className="text-xs text-zinc-400">Sistemas POS en la nube con API SRI</p>
+                    </div>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-zinc-200 flex justify-between items-center text-[10px] text-zinc-400">
-                  <span>Modo Automático</span>
+                <div className="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-zinc-500">
                   <span>Certificación SSL</span>
-                  <span className="text-brand-primary font-bold">Wagner Engine</span>
+                  <span className="text-emerald-400 font-semibold">99.9% Uptime</span>
                 </div>
               </div>
             </div>
 
-            {/* Value tag */}
-            <div className="absolute -bottom-6 -right-4 bg-white border border-zinc-200 p-4 rounded-xl shadow-lg items-center gap-3 hidden sm:flex">
-              <div className="w-8 h-8 rounded-lg bg-brand-light border border-brand-light-border flex items-center justify-center text-brand-primary font-bold">
-                ✓
-              </div>
-              <div>
-                <p className="text-xs font-bold text-zinc-800 leading-none">Operación Continua</p>
-                <p className="text-[10px] text-zinc-400 mt-1">Soporte local en Ecuador</p>
-              </div>
-            </div>
           </div>
 
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes float {
+          0%, 100% { transform: translateY(0px); }
+          50% { transform: translateY(-10px); }
+        }
+      `}</style>
     </section>
   );
 }

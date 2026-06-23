@@ -1,117 +1,139 @@
-"use client";
-
-interface Project {
-  title: string;
-  category: string;
+interface Plan {
+  name: string;
+  price: string;
   description: string;
-  tags: string[];
-  iconBg: string;
-  icon: React.ReactNode;
+  features: string[];
+  cta: string;
+  highlighted?: boolean;
+  accentColor: string;
 }
 
 export default function PortfolioSection() {
-  const projects: Project[] = [
+  const plans: Plan[] = [
     {
-      title: "Sistema de Gestión de Registros Clínicos",
-      category: "Plataforma de Operación Médica",
-      description: "Digitalización integral de expedientes clínicos e historiales de ecografías para centros médicos locales. Reduce a cero el papeleo físico, agiliza la atención al paciente y asegura la confidencialidad de la información médica.",
-      tags: ["Gestión Médica", "Expedientes Digitales", "Cero Papel", "Seguridad de Datos"],
-      iconBg: "bg-blue-100 text-blue-600",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      )
+      name: "Landing Page",
+      price: "$100",
+      description: "Sitio web profesional de una página ideal para negocios que inician su presencia digital y necesitan resultados rápidos.",
+      features: [
+        "Diseño responsive profesional",
+        "Optimización SEO básica",
+        "Formulario de contacto",
+        "Hosting 1 año gratis",
+        "Dominio .com.ec incluido",
+      ],
+      cta: "Lo Quiero",
+      accentColor: "border-t-brand-primary",
     },
     {
-      title: "Motor de Facturación Electrónica Automática",
-      category: "Cumplimiento Legal y SRI",
-      description: "Servicio automatizado conectado directamente con el SRI para emitir, firmar y autorizar miles de comprobantes electrónicos diariamente de forma transparente para el cliente final, eliminando retrasos y multas.",
-      tags: ["Facturación Masiva", "Emisión SRI Inmediata", "Firma Digital", "Cero Errores Legales"],
-      iconBg: "bg-purple-100 text-purple-600",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-        </svg>
-      )
+      name: "POS + Facturación SRI",
+      price: "$379",
+      description: "Sistema de punto de venta en la nube con facturación electrónica conectada directamente al SRI. Ideal para comercios y restaurantes.",
+      features: [
+        "Punto de venta intuitivo",
+        "Facturación electrónica SRI",
+        "Inventario en tiempo real",
+        "Reportes de ventas",
+        "Soporte técnico local",
+        "Multi-sucursal",
+      ],
+      cta: "Lo Quiero",
+      highlighted: true,
+      accentColor: "border-t-brand-primary",
     },
     {
-      title: "Generación Dinámica de Catálogos Corporativos",
-      category: "Herramienta Comercial y de Ventas",
-      description: "Aplicación móvil para la fuerza de ventas que genera catálogos PDF interactivos sincronizados al instante con el inventario actual. Cierra ventas de inmediato sin vender productos fuera de stock.",
-      tags: ["Fuerza de Ventas", "Stock Sincronizado", "Catálogos Interactivos", "PDF Automático"],
-      iconBg: "bg-cyan-100 text-cyan-600",
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-        </svg>
-      )
-    }
+      name: "Suite Comercial Completa",
+      price: "$799",
+      description: "Solución integral que unifica tu tienda online, sistema POS, app móvil y facturación SRI en un solo ecosistema digital.",
+      features: [
+        "Landing page + E-commerce",
+        "POS con facturación SRI",
+        "App móvil (iOS y Android)",
+        "Dashboard gerencial",
+        "API para integraciones",
+        "Soporte prioritario 24/7",
+      ],
+      cta: "Cotizar",
+      accentColor: "border-t-brand-primary",
+    },
   ];
 
   return (
-    <section id="portfolio" className="py-24 bg-zinc-50 relative overflow-hidden border-t border-zinc-100">
+    <section id="planes" className="py-24 bg-zinc-50 relative overflow-hidden border-t border-zinc-100">
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
 
-        {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-primary bg-brand-light px-3.5 py-1.5 rounded-full border border-brand-light-border">
-            Casos de Éxito
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 mt-4 tracking-tight">
-            Soluciones en Acción
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight font-display">
+            Planes y Precios
           </h2>
-          <div className="w-12 h-1 bg-brand-primary mx-auto mt-4 rounded-full"></div>
+          <p className="text-zinc-600 mt-4 leading-relaxed">
+            Soluciones claras, precios directos. Elige el plan que mejor se ajuste a tu negocio o contáctanos para un desarrollo a la medida.
+          </p>
         </div>
 
-        {/* Grid of Projects */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          {plans.map((plan, index) => (
             <div
               key={index}
-              className="flex flex-col bg-white rounded-2xl border border-zinc-200 overflow-hidden hover:shadow-md hover:border-brand-primary transition-all duration-300 group"
+              className={`relative flex flex-col bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-105 z-10 ${
+                plan.highlighted
+                  ? "border-brand-primary shadow-lg"
+                  : "border-zinc-200 hover:border-brand-primary/50"
+              }`}
             >
-              {/* Card visual header */}
-              <div className="h-1.5 bg-brand-primary/15 group-hover:bg-brand-primary transition-colors duration-300"></div>
-
-              <div className="p-8 flex-1 flex flex-col items-start">
-                {/* Icon and Category */}
-                <div className="flex items-center gap-3 mb-6">
-                  <div className={`p-2.5 rounded-lg ${project.iconBg} flex items-center justify-center`}>
-                    {project.icon}
-                  </div>
-                  <span className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                    {project.category}
-                  </span>
+              {plan.highlighted && (
+                <div className="absolute top-4 right-4 bg-brand-primary text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                  Más Popular
                 </div>
+              )}
 
-                {/* Title */}
-                <h3 className="text-xl font-bold text-zinc-900 mb-3 group-hover:text-brand-primary transition-colors duration-200">
-                  {project.title}
+              <div className={`h-1.5 ${plan.accentColor.replace("border-t-", "bg-")}`}></div>
+
+              <div className="p-8 flex flex-col items-start flex-1">
+                <h3 className={`text-lg font-bold text-zinc-900 mb-1 font-display tracking-tight ${plan.highlighted ? "text-brand-primary" : ""}`}>
+                  {plan.name}
                 </h3>
 
-                {/* Description */}
-                <p className="text-zinc-600 text-sm leading-relaxed mb-6 flex-1">
-                  {project.description}
+                <div className="mt-3 mb-5">
+                  <span className="text-4xl font-extrabold text-zinc-900 font-display">{plan.price}</span>
+                  <span className="text-sm text-zinc-500 ml-1">{plan.name === "Landing Page" ? "pago único" : plan.name === "POS + Facturación SRI" ? "instalación" : "instalación"}</span>
+                </div>
+
+                <p className="text-zinc-600 text-sm leading-relaxed mb-6">
+                  {plan.description}
                 </p>
 
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {project.tags.map((tag, tIndex) => (
-                    <span
-                      key={tIndex}
-                      className="px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-600 text-xs font-semibold border border-zinc-200"
-                    >
-                      {tag}
-                    </span>
+                <ul className="space-y-3 mb-8 w-full flex-1">
+                  {plan.features.map((feature, fIndex) => (
+                    <li key={fIndex} className="flex items-start gap-3 text-sm text-zinc-700">
+                      <svg className="w-4 h-4 text-brand-primary mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                      </svg>
+                      {feature}
+                    </li>
                   ))}
-                </div>
+                </ul>
+
+                <a
+                  href={plan.cta === "Cotizar" ? "#contact" : `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=Hola,%20quiero%20el%20plan%20${encodeURIComponent(plan.name)}`}
+                  target={plan.cta === "Cotizar" ? undefined : "_blank"}
+                  rel={plan.cta === "Cotizar" ? undefined : "noopener noreferrer"}
+                  className={`w-full text-center py-3.5 rounded-xl font-bold text-sm transition-all duration-300 ${
+                    plan.highlighted
+                      ? "bg-brand-primary hover:bg-brand-primary-hover text-white shadow-md"
+                      : "bg-zinc-100 hover:bg-zinc-200 text-zinc-800"
+                  }`}
+                >
+                  {plan.cta}
+                </a>
               </div>
             </div>
           ))}
         </div>
 
+        <p className="text-center text-xs text-zinc-400 mt-10">
+          Precios en USD. Todos los planes incluyen soporte técnico local en Ecuador.
+        </p>
       </div>
     </section>
   );

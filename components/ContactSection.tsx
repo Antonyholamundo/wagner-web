@@ -13,14 +13,21 @@ export default function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const whatsappUrl = "https://wa.me/593900000000?text=Hola%20Wagner%20Web,%20me%20gustaría%20iniciar%2520un%2520proyecto!";
+  const whatsappUrl = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=Hola%20Wagner%20Web,%20me%20gustaría%20iniciar%2520un%2520proyecto!`;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (!res.ok) throw new Error("Error al enviar");
+
       setIsSubmitted(true);
       setFormData({
         fullName: "",
@@ -28,7 +35,11 @@ export default function ContactSection() {
         projectType: "Web",
         message: "",
       });
-    }, 1200);
+    } catch {
+      alert("Ocurrió un error al enviar tu mensaje. Por favor intenta de nuevo.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -80,14 +91,14 @@ export default function ContactSection() {
                   </div>
                   <div>
                     <p className="text-xs text-zinc-500 font-bold uppercase">Ubicación</p>
-                    <p className="text-sm font-semibold text-zinc-800">Quito, Ecuador</p>
+                    <p className="text-sm font-semibold text-zinc-800">Machala, Ecuador</p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Direct WhatsApp Callout */}
-            <div className="mt-12 lg:mt-0 p-6 rounded-2xl bg-zinc-50 border border-zinc-200">
+            <div className="mt-16 lg:mt-14 p-6 rounded-2xl bg-zinc-50 border border-zinc-200">
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <h4 className="font-bold text-zinc-800">Asesoría Directa</h4>
@@ -170,23 +181,23 @@ export default function ContactSection() {
                       <label htmlFor="projectType" className="block text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2">
                         Tipo de Proyecto
                       </label>
-                      <select
-                        name="projectType"
-                        id="projectType"
-                        value={formData.projectType}
-                        onChange={handleChange}
-                        className="w-full px-4 py-3.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-brand-primary transition-colors text-sm appearance-none cursor-pointer"
-                        style={{
-                          backgroundImage: `url("data:image/svg+xml;utf8,<svg fill='gray' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>")`,
-                          backgroundRepeat: "no-repeat",
-                          backgroundPosition: "right 12px center",
-                        }}
-                      >
-                        <option value="Web">Desarrollo Web / E-commerce</option>
-                        <option value="App">Aplicación Móvil</option>
-                        <option value="POS">Sistemas POS / SRI API</option>
-                        <option value="Otro">Otro requerimiento</option>
-                      </select>
+                      <div className="relative">
+                        <select
+                          name="projectType"
+                          id="projectType"
+                          value={formData.projectType}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 focus:outline-none focus:border-brand-primary transition-colors text-sm appearance-none cursor-pointer"
+                        >
+                          <option value="Web">Desarrollo Web / E-commerce</option>
+                          <option value="App">Aplicación Móvil</option>
+                          <option value="POS">Sistemas POS / SRI API</option>
+                          <option value="Otro">Otro requerimiento</option>
+                        </select>
+                        <svg className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-zinc-500 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M7 10l5 5 5-5z" />
+                        </svg>
+                      </div>
                     </div>
                   </div>
 
