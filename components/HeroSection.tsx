@@ -7,19 +7,15 @@ export default function HeroSection() {
     <section className="relative min-h-screen pt-32 pb-20 flex items-center bg-white">
 
       {/* Subtle grid pattern */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#f3e8ff_1px,transparent_1px),linear-gradient(to_bottom,#f3e8ff_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-35 pointer-events-none"></div>
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#f3e8ff_1px,transparent_1px),linear-gradient(to_bottom,#f3e8ff_1px,transparent_1px)] bg-size-[4rem_4rem] mask-[radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-35 pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
           {/* Left Column: Copy & Actions */}
           <div className="lg:col-span-7 flex flex-col items-start text-left">
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-brand-primary bg-brand-light border border-brand-light-border mb-6">
-              Tecnología Confiable para tu Empresa
-            </span>
-
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.15] text-zinc-900 mb-6 font-display">
-              Desarrollamos la <span className="text-brand-primary">tecnología que asegura</span> el crecimiento de tu negocio
+              Desarrollamos la tecnología que asegura el crecimiento de tu negocio
             </h1>
 
             <p className="text-lg text-zinc-600 mb-8 max-w-2xl leading-relaxed">
@@ -53,7 +49,7 @@ export default function HeroSection() {
                 <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mt-1">Integración Directa</p>
               </div>
               <div>
-                <p className="text-2xl sm:text-3xl font-extrabold text-zinc-800 font-display">8+</p>
+                <p className="text-2xl sm:text-3xl font-extrabold text-zinc-800 font-display">2+</p>
                 <p className="text-xs text-zinc-500 font-bold uppercase tracking-wider mt-1">Años de Experiencia</p>
               </div>
               <div>
